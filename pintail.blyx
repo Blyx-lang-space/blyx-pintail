@@ -1,0 +1,53 @@
+use weightdrift;
+use turnover;
+
+fn pintail_max2(a: f64, b: f64) -> f64 {
+    if a > b {
+        return a;
+    }
+    b
+}
+
+fn pintail_finite(values: vector) -> bool {
+    let mut i = 0;
+    while i < len(values) {
+        let value = at(values, i);
+        if !(value - value == 0.0) {
+            return false;
+        }
+        i += 1;
+    }
+    true
+}
+
+fn pintail_probabilities(values: vector) -> bool {
+    let mut i = 0;
+    while i < len(values) {
+        let value = at(values, i);
+        if !(value >= 0.0 && value <= 1.0) {
+            return false;
+        }
+        i += 1;
+    }
+    true
+}
+
+fn pintail_compute(current: vector, target: vector, turnover_cap: f64) -> vector {
+    let drift = weightdrift_largest(current, target);
+    let trades = turnover_one_way(current, target);
+    if len(drift) == 0 || len(trades) == 0 {
+        return [];
+    }
+    [at(drift, 0), at(drift, 2), at(trades, 0), pintail_max2(0.0, at(trades, 0) - turnover_cap)]
+}
+
+// Compare long-only portfolio snapshots under a one-way turnover budget.
+// Returns [largest drift index, absolute asset drift, one-way turnover, excess over the budget]. Inputs are aligned historical or hypothetical weights, including cash if applicable.
+pub fn pintail_compare(current: vector, target: vector, turnover_cap: f64) -> vector {
+    if !pintail_probabilities(current) { return []; }
+    if !pintail_probabilities(target) { return []; }
+    if !(turnover_cap >= 0.0 && turnover_cap <= 1.0) { return []; }
+    let result = pintail_compute(current, target, turnover_cap);
+    if !pintail_finite(result) { return []; }
+    result
+}

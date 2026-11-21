@@ -1,0 +1,93 @@
+<img src="assets/logo.png" width="112" height="112" alt="Pintail logo">
+
+# Pintail
+
+Compare long-only portfolio snapshots under a one-way turnover budget. This Blyx workflow framework is part of the financial data analysis collection.
+
+Netting buys against sells can hide turnover in an allocation comparison. Keep gross directional changes and the one-way budget explicit. [Cvxportfolio, turnover constraints](https://www.cvxportfolio.com/en/1.2.0/constraints.html)
+
+## Install and run
+
+Install [Blyx 0.2.1](https://www.blyx-lang.space/download) with a Rust toolchain and host linker for native builds.
+
+```sh
+git clone --depth 1 --branch v0.1.0 https://github.com/Rahulchaube1/blyx-pintail.git
+cd blyx-pintail
+blyxc native-run example.blyx
+blyxc native-run tests.blyx
+```
+
+[Run the editable browser example](https://www.blyx-lang.space/play?example=package-pintail) · [Package page](https://www.blyx-lang.space/packages/pintail) · [Handbook](https://doc.blyx-lang.space/guide/pintail)
+
+## Import the module
+
+Run this in the directory containing your application's entry file.
+
+```sh
+git clone --depth 1 --branch v0.1.0 https://github.com/Rahulchaube1/blyx-pintail.git vendor/pintail
+```
+
+```blyx
+use vendor::pintail::pintail;
+
+fn main() {
+    let current = [0.75, 0.25];
+    let target = [0.5, 0.5];
+    let turnover_cap = 0.125;
+    let result = pintail_compare(current, target, turnover_cap);
+    if len(result) == 0 { println!("invalid"); return; }
+    let mut i = 0;
+    while i < len(result) {
+        println!(at(result, i));
+        i += 1;
+    }
+}
+```
+
+Expected output
+
+```text
+0
+0.25
+0.25
+0.125
+```
+
+## API
+
+`pintail_compare(current, target, turnover_cap)`
+
+Returns [largest drift index, absolute asset drift, one-way turnover, excess over the budget]. Inputs are aligned historical or hypothetical weights, including cash if applicable. Invalid arguments and nonfinite results return an empty vector. Integers carried in numeric vectors use the exact range from −(2^53−1) to 2^53−1.
+
+| Argument | Domain |
+| --- | --- |
+| current | Vector of values, each a probability in [0,1] |
+| target | Vector of values, each a probability in [0,1] |
+| turnover_cap | A probability in [0,1] |
+
+## Run the command-line project
+
+Run the example with your own numbers. Vector arguments accept up to 16 comma-separated entries; use `[]` for an empty vector. The imported API accepts longer vectors. Invalid arguments return a nonzero exit status.
+
+```sh
+blyxc native-run project.blyx -- "0.75,0.25" "0.5,0.5" 0.125
+```
+
+## Libraries
+
+- [WeightDrift](https://github.com/Rahulchaube1/blyx-weightdrift/tree/v0.1.0) — Find the largest per-asset deviation between two weight vectors.
+- [Turnover](https://github.com/Rahulchaube1/blyx-turnover/tree/v0.1.0) — Calculate one-way turnover for two fully allocated long-only weight vectors.
+
+This release includes identical copies of both library modules so a tagged clone can build offline.
+
+## Verification and contributions
+
+The regression suite in [tests.blyx](tests.blyx) checks the example, boundary cases and invalid inputs. Include a short reproducer and your compiler version in [an issue](https://github.com/Rahulchaube1/blyx-pintail/issues). The source is dual-licensed under [MIT](LICENSE-MIT) or [Apache-2.0](LICENSE-APACHE). The package artwork uses [Lucide icons](https://lucide.dev/license); see [artwork notices](assets/NOTICE.txt).
+
+## Connect with Rahul Chaube
+
+[Portfolio](https://www.rahulchaube1.com/) · [GitHub](https://github.com/Rahulchaube1) · [LinkedIn](https://www.linkedin.com/in/rahulchaube1) · [Hugging Face](https://huggingface.co/oncody) · [X](https://x.com/RahulChaube_) · [EverestQ](https://www.everestqai.com/) · [Contact](https://www.rahulchaube1.com/contact)
+
+[Blyx website](https://www.blyx-lang.space/) · [BlyxTorch](https://www.blyx-lang.space/packages/blyxtorch) · [Handbook](https://doc.blyx-lang.space/) · [Community](https://www.blyx-lang.space/community)
+
+Support Rahul’s open-source work through [GitHub Sponsors](https://github.com/sponsors/Rahulchaube1) or [Buy Me a Coffee](https://buymeacoffee.com/rahulchaube).
