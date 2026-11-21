@@ -1,10 +1,14 @@
-<img src="assets/logo.png" width="112" height="112" alt="Pintail logo">
+<img src="assets/logo.png" width="112" height="112" alt="A chestnut-headed pintail holds its long black tail at an angle.">
 
 # Pintail
 
 Compare long-only portfolio snapshots under a one-way turnover budget. This Blyx workflow framework is part of the financial data analysis collection.
 
 Netting buys against sells can hide turnover in an allocation comparison. Keep gross directional changes and the one-way budget explicit. [Cvxportfolio, turnover constraints](https://www.cvxportfolio.com/en/1.2.0/constraints.html)
+
+## Editor extension
+
+Install **RahulChaube.blyx-pintail** to run the worked example and use the framework’s function completions in a Blyx file. Open an empty `.blyx` file, enter `blyx-pintail-demo`, then choose **Blyx: Run File**. [Editor downloads](https://www.blyx-lang.space/packages/pintail#editor) · [Download the extension](https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-v0.1.0/blyx-pintail-0.1.0.vsix) · [Starter with framework source](https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-v0.1.0/blyx-pintail-starter-0.1.0.zip)
 
 ## Install and run
 
@@ -82,7 +86,7 @@ This release includes identical copies of both library modules so a tagged clone
 
 ## Verification and contributions
 
-The regression suite in [tests.blyx](tests.blyx) checks the example, boundary cases and invalid inputs. Include a short reproducer and your compiler version in [an issue](https://github.com/Rahulchaube1/blyx-pintail/issues). The source is dual-licensed under [MIT](LICENSE-MIT) or [Apache-2.0](LICENSE-APACHE). The package artwork uses [Lucide icons](https://lucide.dev/license); see [artwork notices](assets/NOTICE.txt).
+The regression suite in [tests.blyx](tests.blyx) checks the example, boundary cases and invalid inputs. Include a short reproducer and your compiler version in [an issue](https://github.com/Rahulchaube1/blyx-pintail/issues). The source is dual-licensed under [MIT](LICENSE-MIT) or [Apache-2.0](LICENSE-APACHE). The [artwork notice](assets/NOTICE.txt) records credits for earlier editions.
 
 ## Connect with Rahul Chaube
 

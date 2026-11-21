@@ -1,0 +1,14 @@
+use vendor::pintail::pintail;
+
+fn main() {
+    let current = [0.75, 0.25];
+    let target = [0.5, 0.5];
+    let turnover_cap = 0.125;
+    let result = pintail_compare(current, target, turnover_cap);
+    if len(result) == 0 { println!("invalid"); return; }
+    let mut i = 0;
+    while i < len(result) {
+        println!(at(result, i));
+        i += 1;
+    }
+}

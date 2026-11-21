@@ -1,0 +1,30 @@
+use std::cli;
+use console;
+use pintail;
+
+fn main() {
+    let argv = cli_args();
+    let count = args_len(argv);
+    if count == 1 && args_at(argv, 0) == "--help" {
+        println!("Compare long-only portfolio snapshots under a one-way turnover budget.");
+        println!("Usage: pintail current target turnover_cap");
+        println!("Vector arguments are comma-separated; use [] for an empty vector.");
+        return;
+    }
+    let mut result = [];
+    if count == 0 {
+        result = pintail_compare([0.75, 0.25], [0.5, 0.5], 0.125);
+    } else {
+        if count != 3 { stderr_line("Wrong argument count. Use --help."); process_exit(2); }
+        let current = console_vector(args_at(argv, 0));
+        let target = console_vector(args_at(argv, 1));
+        let turnover_cap = console_value(args_at(argv, 2));
+        result = pintail_compare(current, target, turnover_cap);
+    }
+    if len(result) == 0 { stderr_line("Invalid input for Pintail. See the package input contract."); process_exit(1); }
+    let mut i = 0;
+    while i < len(result) {
+        println!(at(result, i));
+        i += 1;
+    }
+}
