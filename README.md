@@ -6,6 +6,9 @@ Compare long-only portfolio snapshots under a one-way turnover budget. This Blyx
 
 Netting buys against sells can hide turnover in an allocation comparison. Keep gross directional changes and the one-way budget explicit. [Cvxportfolio, turnover constraints](https://www.cvxportfolio.com/en/1.2.0/constraints.html)
 
+<!-- blyx-repository-traffic -->
+[![GitHub views, clones, stars and forks for blyx-pintail](https://raw.githubusercontent.com/Rahulchaube1/blyxxxx/refs/heads/codex/github-traffic/cards/blyx-pintail.svg)](https://github.com/Rahulchaube1/blyxxxx/blob/codex/github-traffic/README.md#blyx-pintail)
+
 ## Editor extension
 
 Install **RahulChaube.blyx-pintail** to run the worked example and use the framework’s function completions in a Blyx file. Open an empty `.blyx` file, enter `blyx-pintail-demo`, then choose **Blyx: Run File**. [Editor downloads](https://www.blyx-lang.space/packages/pintail#editor) · [Download the extension](https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-v0.1.0/blyx-pintail-0.1.0.vsix) · [Starter with framework source](https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-v0.1.0/blyx-pintail-starter-0.1.0.zip)
