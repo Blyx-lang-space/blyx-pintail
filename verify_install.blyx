@@ -1,0 +1,14 @@
+use std::cli;
+use std::text;
+use verification;
+
+fn main() {
+    let failed = pintail_verify_install();
+    if failed != 0 {
+        stderr_line("pintail: installation check failed");
+        stderr_line(int_text(failed));
+        stderr_line(pintail_check_name(failed));
+        process_exit(1);
+    }
+    println!("pintail: installation checks passed");
+}
