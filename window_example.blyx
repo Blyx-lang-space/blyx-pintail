@@ -1,0 +1,11 @@
+use std::cli;
+use std::text;
+use window;
+use batch;
+
+fn main() {
+    let binding = pintail_bind_columns("trace_id\tturnover_cap\ttarget\tcurrent");
+    let result = pintail_bound_record(binding, "request-42\t0.125\t0.5,0.5\t0.75,0.25");
+    println!("Bound result");
+    println!(result);
+}
