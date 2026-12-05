@@ -19,4 +19,12 @@ fn main() {
     if args_len(pintail_bind_columns("trace_id")) != 0 { process_exit(4); }
     if at(pintail_bound_record(binding, "too short"), 0) != -1.0 { process_exit(5); }
     if at(pintail_bound_record(args_new(), ""), 0) != -1.0 { process_exit(6); }
+
+    let exported = pintail_bind_columns("﻿current\ttarget\tturnover_cap");
+    let clean = pintail_bind_columns("current\ttarget\tturnover_cap");
+    if args_len(exported) == 0 || args_join(exported, "|") != args_join(clean, "|") { process_exit(41); }
+    let marked_row = pintail_bound_record(exported, "0.75,0.25\t0.5,0.5\t0.125");
+    if len(marked_row) == 0 || at(marked_row, 0) != 0.0 { process_exit(42); }
+    if args_len(pintail_bind_columns("current\t﻿target\tturnover_cap")) != 0 { process_exit(43); }
+    if args_len(pintail_bind_columns("﻿﻿current\ttarget\tturnover_cap")) != 0 { process_exit(44); }
 }
